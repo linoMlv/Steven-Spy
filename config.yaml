@@ -1,0 +1,47 @@
+llm:
+  provider: nvidia_nim
+  model: nvidia/llama-3.1-nemotron-70b-instruct
+  base_url: https://integrate.api.nvidia.com/v1
+  temperature: 0.2
+  max_tokens: 4096
+  max_iterations: 15
+
+memory:
+  vector_db: chromadb
+  persist_dir: data/chroma
+  collection: news
+  dedup_threshold: 0.92
+  embedding_model: paraphrase-multilingual-MiniLM-L12-v2
+
+database:
+  # SQLite par défaut. Pour Postgres : `postgresql+psycopg://user:pwd@host:5432/steven`
+  url: sqlite:///data/steven.db
+
+alerts:
+  threshold: 7
+  recap_cron: "0 8 * * 1"
+
+notifiers:
+  active_channels:
+    - discord
+  alert_poll_interval_seconds: 5
+
+sandbox:
+  image: steven-sandbox
+  timeout_seconds: 60
+  memory_limit: 512m
+  cpus: "1.0"
+  network: none
+
+paths:
+  scripts_dir: scripts
+  tmp_scripts_dir: tmp_scripts
+  prompts_dir: prompts
+  logs_dir: logs
+
+observability:
+  log_format: console        # console | json
+  log_level: INFO
+  prometheus_port: 9100      # 0 pour désactiver
+  otel_endpoint: ""          # ex: http://localhost:4317
+  otel_service_name: steven
